@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prithesh Pinto — Aerospace &amp; Propulsion Engineer</title>
+<meta name="description" content="Portfolio of Prithesh Pinto — Turbomachinery aerodynamics, rocket nozzle thermal design, hybrid electric propulsion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blueprint-900:#EFE6D0;
+    --blueprint-800:#F3EDDA;
+    --blueprint-700:#E9DFC4;
+    --grid-line: rgba(30,58,95,0.10);
+    --grid-line-strong: rgba(30,58,95,0.22);
+    --ink-bright:#1B2A3D;
+    --ink-dim:#5B6B7F;
+    --ink-faint:#8B93A0;
+    --accent-orange:#C2481F;
+    --accent-cyan:#1E6F6A;
+    --paper-line:#1E3A5F;
+    --radius: 2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--blueprint-800);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color:var(--ink-bright);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{ background:var(--accent-orange); color:var(--blueprint-900); }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .display{ font-family:'Space Grotesk', sans-serif; }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent-cyan); outline-offset:3px; }
+
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- Title block header ---------- */
+  header.titleblock{
+    border-bottom:1px solid var(--grid-line-strong);
+    padding:18px 0;
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(6px);
+    background:rgba(243,237,218,0.88);
+  }
+  .titleblock-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  }
+  .tb-name{ font-size:15px; letter-spacing:0.06em; text-transform:uppercase; }
+  .tb-nav{ display:flex; gap:22px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; }
+  .tb-nav a{ text-decoration:none; color:var(--ink-dim); position:relative; padding-bottom:2px; }
+  .tb-nav a:hover{ color:var(--accent-cyan); }
+
+  /* ---------- Sheet sections ---------- */
+  .sheet{ padding:90px 0 40px; position:relative; }
+  .sheet + .sheet{ border-top:1px solid var(--grid-line-strong); }
+  .sheet-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--accent-cyan);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .sheet-label::before{ content:''; width:26px; height:1px; background:var(--accent-cyan); display:inline-block; }
+  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; font-weight:600; }
+  h2{ font-size:clamp(26px,4vw,38px); margin-bottom:10px; letter-spacing:-0.01em; }
+  .subtle{ color:var(--ink-dim); font-size:15px; max-width:640px; margin-bottom:40px; }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:130px 0 70px; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center; }
+  @media (max-width:860px){ .hero-grid{ grid-template-columns:1fr; } }
+  .hero h1{ font-size:clamp(34px,5.4vw,58px); line-height:1.05; letter-spacing:-0.02em; }
+  .hero h1 .accent{ color:var(--accent-orange); }
+  .hero-role{ font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink-dim); margin-top:18px; letter-spacing:0.02em; }
+  .hero-desc{ margin-top:22px; color:var(--ink-dim); max-width:520px; font-size:15.5px; }
+  .hero-meta{ margin-top:34px; display:flex; gap:28px; flex-wrap:wrap; }
+  .meta-item{ font-family:'IBM Plex Mono',monospace; font-size:12px; }
+  .meta-item .label{ color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:4px; }
+  .meta-item .val{ color:var(--ink-bright); }
+  .cta-row{ margin-top:38px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:0.06em;
+    padding:12px 20px; border:1px solid var(--grid-line-strong); text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; transition:all .18s ease; color:var(--ink-bright);
+  }
+  .btn.primary{ background:var(--accent-orange); border-color:var(--accent-orange); color:var(--blueprint-900); font-weight:600;}
+  .btn.primary:hover{ background:#a03a17; }
+  .btn:not(.primary):hover{ border-color:var(--accent-cyan); color:var(--accent-cyan); }
+
+  /* nozzle diagram */
+  .diagram-frame{
+    border:1px solid var(--grid-line-strong);
+    padding:18px;
+    position:relative;
+  }
+  .diagram-frame .tag{
+    position:absolute; top:-11px; left:16px; background:var(--blueprint-800);
+    padding:0 8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-cyan); letter-spacing:0.08em; text-transform:uppercase;
+  }
+  svg text{ font-family:'IBM Plex Mono', monospace; }
+
+  /* ---------- Timeline / experience (revision table style) ---------- */
+  .rev-table{ width:100%; border-collapse:collapse; }
+  .rev-row{ display:grid; grid-template-columns:120px 1fr; gap:24px; padding:26px 0; border-top:1px solid var(--grid-line); }
+  .rev-row:first-of-type{ border-top:1px solid var(--grid-line-strong); }
+  .rev-date{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent-cyan); padding-top:3px; }
+  .rev-role{ font-size:17px; font-weight:600; font-family:'Space Grotesk',sans-serif; }
+  .rev-org{ color:var(--ink-dim); font-size:13.5px; margin-top:2px; margin-bottom:12px; font-family:'IBM Plex Mono',monospace; }
+  .rev-list{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .rev-list li{ font-size:14.5px; color:var(--ink-dim); padding-left:18px; position:relative; }
+  .rev-list li::before{ content:'—'; position:absolute; left:0; color:var(--ink-faint); }
+  .rev-list b{ color:var(--ink-bright); font-weight:600; }
+
+  /* ---------- Projects ---------- */
+  .proj-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:800px){ .proj-grid{ grid-template-columns:1fr; } }
+  .proj-card{ border:1px solid var(--grid-line-strong); padding:26px; position:relative; transition:border-color .2s ease; }
+  .proj-card:hover{ border-color:var(--accent-cyan); }
+  .proj-num{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); letter-spacing:0.1em; }
+  .proj-fig{ border:1px solid var(--grid-line-strong); background:rgba(30,58,95,0.03); margin:14px 0 16px; padding:10px; }
+  .proj-fig svg{ display:block; width:100%; height:auto; }
+  .proj-fig img{ display:block; width:100%; height:auto; }
+  .proj-fig .cap{ font-family:'IBM Plex Mono',monospace; font-size:8px; color:var(--ink-dim); margin-top:8px; letter-spacing:0.02em; }
+  .proj-card h3{ font-size:19px; margin:10px 0 12px; }
+  .proj-card p{ font-size:14px; color:var(--ink-dim); margin-bottom:16px; }
+  .chip-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{ font-family:'IBM Plex Mono',monospace; font-size:11px; padding:4px 9px; border:1px solid var(--grid-line-strong); color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.04em; }
+
+  /* ---------- Education / achievements ---------- */
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:50px; }
+  @media (max-width:800px){ .split{ grid-template-columns:1fr; } }
+  .edu-item{ border-left:2px solid var(--grid-line-strong); padding-left:20px; margin-bottom:26px; }
+  .edu-item .deg{ font-weight:600; font-size:16px; }
+  .edu-item .sch{ color:var(--accent-cyan); font-family:'IBM Plex Mono',monospace; font-size:12.5px; margin-top:4px; }
+  .edu-item .yr{ color:var(--ink-faint); font-family:'IBM Plex Mono',monospace; font-size:11.5px; margin-top:4px; }
+  .achieve-item{ display:flex; gap:14px; margin-bottom:20px; }
+  .achieve-item .dot{ width:6px; height:6px; background:var(--accent-orange); margin-top:8px; flex-shrink:0; }
+  .achieve-item .t{ font-weight:600; font-size:14.5px; }
+  .achieve-item .d{ color:var(--ink-dim); font-size:13.5px; margin-top:3px; }
+  .achieve-item a{ color:var(--accent-cyan); text-decoration:none; font-family:'IBM Plex Mono',monospace; font-size:12px; }
+
+  /* ---------- Skills ---------- */
+  .skill-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+  @media (max-width:800px){ .skill-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:500px){ .skill-grid{ grid-template-columns:1fr; } }
+  .skill-cat .cat-label{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px; }
+  .skill-cat ul{ list-style:none; }
+  .skill-cat li{ font-size:14.5px; padding:6px 0; border-top:1px solid var(--grid-line); }
+  .skill-cat li:first-of-type{ border-top:none; }
+
+  /* ---------- Footer / contact ---------- */
+  footer{ padding:70px 0 50px; text-align:center; }
+  footer .sheet-label{ justify-content:center; }
+  footer .sheet-label::before{ display:none; }
+  footer h2{ margin-bottom:16px; }
+  footer .subtle{ margin:0 auto 36px; }
+  .contact-row{ display:flex; justify-content:center; gap:26px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:13.5px; }
+  .contact-row a{ text-decoration:none; color:var(--ink-dim); border-bottom:1px solid transparent; }
+  .contact-row a:hover{ color:var(--accent-cyan); border-color:var(--accent-cyan); }
+  .foot-strip{ margin-top:60px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); display:flex; justify-content:space-between; border-top:1px solid var(--grid-line); padding-top:18px; }
+
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<header class="titleblock">
+  <div class="wrap titleblock-inner">
+    <div class="tb-name mono">PRITHESH&nbsp;PINTO <span style="color:var(--ink-faint)">/ AEROSPACE&nbsp;ENGINEER</span></div>
+    <nav class="tb-nav">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="sheet hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Designing the flow paths <span class="accent">machines breathe through.</span></h1>
+      <div class="hero-role mono">TURBOMACHINERY AERODYNAMICS · ROCKET NOZZLE THERMAL DESIGN · HYBRID ELECTRIC PROPULSION</div>
+      <p class="hero-desc">MSc student in Hybrid Electric Propulsion Technology at BTU Cottbus. Background spans axial compressor stall-margin research, regenerative cooling models for rocket nozzles, and CFD-driven aerodynamic design.</p>
+      <div class="hero-meta">
+        <div class="meta-item"><span class="label">Based in</span><span class="val">Cottbus, Germany</span></div>
+        <div class="meta-item"><span class="label">Open to</span><span class="val">Roles in UAE</span></div>
+        <div class="meta-item"><span class="label">Languages</span><span class="val">English (C1) · German (B1)</span></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="mailto:pritheshaeronautical@gmail.com">Download CV</a>
+      </div>
+    </div>
+    <div class="diagram-frame">
+      <span class="tag">Fig. 01 — CD Nozzle, Regenerative Cooling</span>
+      <svg viewBox="0 0 460 300" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- nozzle contour (converging-diverging) -->
+        <path d="M30,90 C110,90 140,130 200,140 C260,150 300,60 430,40" fill="none" stroke="#1E3A5F" stroke-width="1.4"/>
+        <path d="M30,210 C110,210 140,170 200,160 C260,150 300,240 430,260" fill="none" stroke="#1E3A5F" stroke-width="1.4"/>
+        <!-- centerline -->
+        <line x1="20" y1="150" x2="440" y2="150" stroke="#8B93A0" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- cooling channel hatch marks along wall -->
+        <g stroke="#C2481F" stroke-width="1">
+          <line x1="60" y1="88" x2="66" y2="76"/>
+          <line x1="100" y1="90" x2="106" y2="78"/>
+          <line x1="150" y1="132" x2="156" y2="120"/>
+          <line x1="210" y1="143" x2="216" y2="131"/>
+          <line x1="280" y1="110" x2="286" y2="98"/>
+          <line x1="350" y1="70" x2="356" y2="58"/>
+          <line x1="400" y1="48" x2="406" y2="36"/>
+        </g>
+        <!-- station callouts -->
+        <line x1="130" y1="0" x2="130" y2="300" stroke="#B7AD90" stroke-width="1"/>
+        <text x="134" y="18" fill="#1E6F6A" font-size="10">THROAT</text>
+        <text x="30" y="240" fill="#5B6B7F" font-size="10">M &lt; 1</text>
+        <text x="380" y="290" fill="#5B6B7F" font-size="10">M &gt; 1</text>
+        <text x="290" y="18" fill="#5B6B7F" font-size="9">q&#775;(x) — Bartz corr.</text>
+        <text x="30" y="270" fill="#8B93A0" font-size="9" font-style="italic">helical coolant channel, wall-side</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sheet" id="experience">
+  <div class="wrap">
+    <div class="sheet-label">Sheet 02 — Professional Experience</div>
+    <h2>Where the theory met the hardware.</h2>
+    <p class="subtle">Three roles, one throughline: taking a flow problem — compressible, viscous, or thermal — and turning it into a model or a drawing someone else could build from.</p>
+
+    <div class="rev-table">
+      <div class="rev-row">
+        <div class="rev-date mono">APR 2026<br>— PRESENT</div>
+        <div>
+          <div class="rev-role">Working Student in Manufacturing</div>
+          <div class="rev-org">Center of Hybrid Electric System Cottbus (CHESCO), Cottbus, Germany</div>
+          <ul class="rev-list">
+            <li>Built a <b>1D regenerative cooling thermal model</b> for a converging–diverging rocket nozzle with helical cooling channels — gas-side convection, wall conduction, and coolant-side heat transfer coupled together.</li>
+            <li>Implemented <b>compressible flow and heat transfer calculations</b> using isentropic nozzle relations, the Bartz correlation, and Nusselt-based coolant correlations to predict local heat transfer coefficient, wall temperature, and heat flux along the nozzle axis.</li>
+            <li>Supported development through simulation, design validation, and technical documentation in a multidisciplinary manufacturing environment.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rev-row">
+        <div class="rev-date mono">AUG 2023<br>— SEP 2024</div>
+        <div>
+          <div class="rev-role">Research Assistant, Turbomachinery Aerodynamics</div>
+          <div class="rev-org">Manipal Institute of Technology, Manipal, India</div>
+          <ul class="rev-list">
+            <li>Designed and analysed <b>groove casing treatments</b> for axial compressors to improve stall margin and aerodynamic stability using CFD.</li>
+            <li>Ran performance evaluation of <b>multistage axial compressors</b> — pressure ratio, efficiency, and flow behaviour across varying operating conditions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rev-row">
+        <div class="rev-date mono">JUN 2022</div>
+        <div>
+          <div class="rev-role">Intern, Aircraft Design</div>
+          <div class="rev-org">Aerolance Private Limited, Bengaluru, India</div>
+          <ul class="rev-list">
+            <li>Produced <b>2D technical drawings and 3D CAD models</b> in CATIA V5 for component manufacturing.</li>
+            <li>Supported structural and aerodynamic design validation for manufacturing and product development.</li>
+            <li>Contributed to a <b>chevron noise reduction</b> project — sound detection and flow-acoustic behaviour analysis for aircraft noise attenuation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sheet" id="projects">
+  <div class="wrap">
+    <div class="sheet-label">Sheet 03 — Engineering Projects</div>
+    <h2>Independent work.</h2>
+    <p class="subtle">Two projects that bracket the discipline — one thermal and fluid, one aerodynamic and geometric.</p>
+
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-num mono">PROJECT / 01</div>
+        <div class="proj-fig">
+          <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10,50 C70,50 90,70 130,75 C180,80 210,30 390,15" fill="none" stroke="#1E3A5F" stroke-width="1.2"/>
+            <path d="M10,110 C70,110 90,95 130,90 C180,85 210,120 390,135" fill="none" stroke="#1E3A5F" stroke-width="1.2"/>
+            <line x1="10" y1="80" x2="390" y2="80" stroke="#8B93A0" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <g stroke="#C2481F" stroke-width="0.9">
+              <line x1="40" y1="49" x2="44" y2="41"/><line x1="70" y1="52" x2="74" y2="44"/>
+              <line x1="110" y1="72" x2="114" y2="64"/><line x1="150" y1="78" x2="154" y2="70"/>
+              <line x1="200" y1="60" x2="204" y2="52"/><line x1="260" y1="45" x2="264" y2="37"/>
+              <line x1="330" y1="24" x2="334" y2="16"/>
+            </g>
+            <text x="14" y="145" fill="#5B6B7F" font-family="IBM Plex Mono, monospace" font-size="8">gas-side convection · wall conduction · coolant-side h(x)</text>
+          </svg>
+        </div>
+        <h3>Rocket Nozzle Regenerative Cooling Channel</h3>
+        <p>Thermal and fluid flow models built from scratch in Python to size and predict performance of a helical regenerative cooling channel on a converging–diverging nozzle.</p>
+        <div class="chip-row">
+          <span class="chip">Python</span>
+          <span class="chip">NumPy</span>
+          <span class="chip">Heat Transfer</span>
+          <span class="chip">Compressible Flow</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num mono">PROJECT / 02</div>
+        <div class="proj-fig">
+          <img src="images/compressor-cfd-streamlines.jpg" alt="CFD velocity streamline simulation of axial compressor rotor blades, coloured by velocity magnitude from 14.2 to 458.6 m/s">
+          <div class="cap">CFD — velocity streamlines, rotor stage [m·s⁻¹]</div>
+        </div>
+        <h3>Axial Compressor Performance Enhancement</h3>
+        <p>CFD-based aerodynamic analysis of axial compressor stages in ANSYS-CFX — pressure ratio, efficiency, and flow losses — with 3D rotor blade geometry built from NACA 65-series profiles.</p>
+        <div class="chip-row">
+          <span class="chip">Ansys CFX</span>
+          <span class="chip">CATIA V5</span>
+          <span class="chip">CFD</span>
+          <span class="chip">Blade Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + ACHIEVEMENTS -->
+<section class="sheet" id="education">
+  <div class="wrap">
+    <div class="sheet-label">Sheet 04 — Education &amp; Recognition</div>
+    <h2>Foundations.</h2>
+    <div class="split" style="margin-top:36px;">
+      <div>
+        <div class="edu-item">
+          <div class="deg">MSc, Hybrid Electric Propulsion Technology</div>
+          <div class="sch">Brandenburg Technical University, Cottbus</div>
+          <div class="yr">Oct 2024 — Present</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">B.Tech, Aeronautical Engineering</div>
+          <div class="sch">Manipal Institute of Technology, Manipal</div>
+          <div class="yr">Jun 2019 — Jul 2023</div>
+        </div>
+      </div>
+      <div>
+        <div class="achieve-item">
+          <div class="dot"></div>
+          <div>
+            <div class="t">Best Paper Award</div>
+            <div class="d">ICRAFMN-2023, Manipal Institute of Technology, Bengaluru — Jul 2023</div>
+          </div>
+        </div>
+        <div class="achieve-item">
+          <div class="dot"></div>
+          <div>
+            <div class="t">Published Research — Cogent Engineering</div>
+            <div class="d">"Performance Enhancement of an Axial Flow Compressor using Active Flow Control Technique," with Srinivas G — Jul 2024</div>
+            <a href="https://doi.org/10.1080/23311916.2024.2380804" target="_blank" rel="noopener">doi.org/10.1080/23311916.2024.2380804 →</a>
+          </div>
+        </div>
+        <div class="achieve-item">
+          <div class="dot"></div>
+          <div>
+            <div class="t">Bachelor Thesis</div>
+            <div class="d">Performance Enhancement of an Axial Flow Compressor using Active Flow Control Technique</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sheet" id="skills">
+  <div class="wrap">
+    <div class="sheet-label">Sheet 05 — Tools &amp; Skills</div>
+    <h2>Instrumentation.</h2>
+    <div class="skill-grid" style="margin-top:36px;">
+      <div class="skill-cat">
+        <div class="cat-label mono">Programming</div>
+        <ul><li>Python</li><li>NumPy</li></ul>
+      </div>
+      <div class="skill-cat">
+        <div class="cat-label mono">CAD</div>
+        <ul><li>CATIA V5</li></ul>
+      </div>
+      <div class="skill-cat">
+        <div class="cat-label mono">Simulation</div>
+        <ul><li>Ansys Fluent</li><li>Ansys CFX</li><li>Ansys Workbench</li></ul>
+      </div>
+      <div class="skill-cat">
+        <div class="cat-label mono">Languages</div>
+        <ul><li>English — C1</li><li>German — B1</li></ul>
+      </div>
+      <div class="skill-cat">
+        <div class="cat-label mono">Domains</div>
+        <ul><li>Turbomachinery Aero</li><li>Rocket Propulsion</li><li>Heat Transfer</li></ul>
+      </div>
+      <div class="skill-cat">
+        <div class="cat-label mono">Working Style</div>
+        <ul><li>Teamwork</li><li>Problem-solving</li><li>Communication</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="sheet-label">Sheet 06 — Contact</div>
+    <h2>Let's talk propulsion.</h2>
+    <p class="subtle">Looking for aerospace, propulsion, or turbomachinery roles in the UAE. Reach out directly.</p>
+    <div class="contact-row">
+      <a href="mailto:pritheshaeronautical@gmail.com">pritheshaeronautical@gmail.com</a>
+      <a href="tel:+491772487832">+49 1772 487832</a>
+      <a href="https://www.linkedin.com/in/prithesh-pinto-961229230/" id="linkedin-link" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="#" id="github-link">GitHub ↗</a>
+    </div>
+    <div class="foot-strip wrap">
+      <span>PRITHESH PINTO — CV / PORTFOLIO</span>
+      <span>REV 001 — 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
